@@ -32,8 +32,6 @@ public class InboxApp {
 
 	@PostConstruct
 	public void init() {
-		folderRepository.save(new Folder("anst9000", "Inbox", "blue"));
-		folderRepository.save(new Folder("anst9000", "Sent", "green"));
-		folderRepository.save(new Folder("anst9000", "Important", "yellow"));
+		folderRepository.save(new Folder("anst9000", "Personal", "yellow"));
 	}
 }

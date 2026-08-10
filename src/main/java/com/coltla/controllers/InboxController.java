@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import com.coltla.folders.Folder;
 import com.coltla.folders.FolderRepository;
+import com.coltla.folders.FolderService;
 
 @Controller
 public class InboxController {
@@ -19,20 +20,22 @@ public class InboxController {
   @Autowired
   private FolderRepository folderRepository;
 
+  @Autowired
+  private FolderService folderService;
+
   @GetMapping(value = "/")
   public String homePage(
       @AuthenticationPrincipal OAuth2User principal,
       Model model) {
-    System.out.println("--> In InboxController");
 
     if (principal == null || !StringUtils.hasText(principal.getAttribute("name"))) {
-      System.out.println("--> In InboxController NOT logged in");
       return "index";
     }
 
     String gitHubId = principal.getAttribute("login");
-    System.out.println("--> In InboxController logged in");
-    System.out.println("--> GitHub-user: " + gitHubId);
+    List<Folder> defaultFolders = folderService.getDefaultFolders(gitHubId);
+    model.addAttribute("defaultFolders", defaultFolders);
+
     List<Folder> userFolders = folderRepository.findAllById(gitHubId);
     model.addAttribute("userFolders", userFolders);
 
