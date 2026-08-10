@@ -1,18 +1,25 @@
-package com.coltla;
+package com.coltla.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 @Configuration
-public class SecurityAdapter extends WebSecurityConfigurerAdapter {
+public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 
-	@Override
-	protected void configure(HttpSecurity http) throws Exception {
-		// @formatter:off
+  @Override
+  public void configure(WebSecurity web) throws Exception {
+    // Use antMatchers instead of requestMatchers for Spring Security 5.x
+    web.ignoring().antMatchers("/webjars/**", "/css/**", "/js/**");
+  }
+
+  @Override
+  protected void configure(HttpSecurity http) throws Exception {
+    // @formatter:off
 		http
 			.authorizeRequests(a -> a
 				.antMatchers("/", "/error").permitAll()
@@ -29,6 +36,5 @@ public class SecurityAdapter extends WebSecurityConfigurerAdapter {
 			)
 			.oauth2Login();
 		// @formatter:on
-	}
-
+  }
 }

@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: inbox-app
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: <YOUR_GITHUB_CLIENT_ID>
+            client-secret: <YOUR_GITHUB_CLIENT_SECRET>
+  data:
+    cassandra:
+      keyspace-name: main
+      username: <YOUR_CASSANDRA_USERNAME>
+      password: <YOUR_CASSANDRA_PASSWORD>
+      schema-action: recreate-drop-unused
+      request:
+        timeout: 10s
+      connection:
+        connect-timeout: 10s
+        init-query-timeout: 10s
+
+astra.db:
+  id: <YOUR_ASTRA_DB_ID>
+  region: <YOUR_ASTRA_DB_REGION>
+  keyspace: <YOUR_ASTRA_DB_KEYSPACE>
+  application.token: <YOUR_ASTRA_DB_APPLICATION_TOKEN>
+
+datastax.astra:
+  secure-connect-bundle: secure-connect-bundle.zip
