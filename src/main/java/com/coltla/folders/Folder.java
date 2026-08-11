@@ -9,7 +9,7 @@ import org.springframework.data.cassandra.core.mapping.Table;
 @Table(value = "folders_by_user")
 public class Folder {
 
-  @PrimaryKeyColumn(name = "id", ordinal = 0, type = PrimaryKeyType.PARTITIONED)
+  @PrimaryKeyColumn(name = "user_id", ordinal = 0, type = PrimaryKeyType.PARTITIONED)
   private String id;
 
   @PrimaryKeyColumn(name = "label", ordinal = 1, type = PrimaryKeyType.CLUSTERED)

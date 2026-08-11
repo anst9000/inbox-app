@@ -31,9 +31,11 @@
       </nav>
 
       <!-- Grid Area: content -->
-      <main class="card shadow-sm border-0 p-3 bg-white">
-        <h5 class="card-title border-bottom pb-2 mb-3 text-secondary">Inbox</h5>
-        <p class="text-muted">Email list</p>
+      <main class="border-0 p-3 bg-white">
+        <!-- Replace 'fragments' with the actual filename of your fragment file -->
+        <div
+          th:insert="components/message-list :: message-list('Inbox', ${messages})"
+        ></div>
       </main>
 
       <!-- Grid Area: footer -->
@@ -44,12 +46,12 @@
           <!-- Name / Copyright -->
           <p class="mb-0 small">&copy; 2026 Your Name. All rights reserved.</p>
 
-          <!-- Email Link -->
+          <!-- Message Link -->
           <a
-            href="mailto:your.email@example.com"
+            href="mailto:your.message@example.com"
             class="text-muted text-decoration-none small"
           >
-            your.email@example.com
+            your.message@example.com
           </a>
         </div>
       </footer>

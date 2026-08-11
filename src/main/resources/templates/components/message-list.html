@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head> </head>
+  <body>
+    <div th:fragment="message-list (panelName, messages)">
+      <div th:if="${messages}" class="card shadow-sm border-0">
+        <!-- Component Header -->
+        <div
+          th:text="${panelName}"
+          class="card-header bg-white border-bottom fw-bold text-secondary"
+        >
+          Inbox
+        </div>
+
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            <!-- Clickable Message Item Row -->
+            <a
+              th:each="message : ${messages}"
+              href="#"
+              class="list-group-item list-group-item-action d-flex justify-content-between align-items-start py-2.5 border-0 border-bottom-light"
+            >
+              <!-- Left Content Panel (Stacked Text Layout) -->
+              <div
+                class="d-flex flex-column text-truncate me-3"
+                style="min-width: 0"
+              >
+                <!-- Row 1: The Subject Line (Dominant Top Element) -->
+                <span
+                  class="text-dark fs-6"
+                  th:classappend="${message.isUnread} ? 'fw-bold' : 'fw-normal'"
+                  th:text="${message.subject}"
+                >
+                  Subject Line Text
+                </span>
+
+                <!-- Row 2: Metadata (From Sender & Content Body Preview) -->
+                <small class="text-muted text-truncate mt-0.5">
+                  <!-- Sender List -->
+                  <span
+                    class="text-secondary"
+                    th:classappend="${message.isUnread} ? 'fw-semibold' : ''"
+                    th:text="${#strings.listJoin(message.to, ', ')} + ' — '"
+                  >
+                    sender@example.com
+                  </span>
+                  <!-- Truncated Content Snippet Preview -->
+                  <span
+                    >Here is a brief text snippet preview of the actual message
+                    body context...</span
+                  >
+                </small>
+              </div>
+
+              <!-- Right Content Panel (Status indicators & Dates Alignment) -->
+              <div class="d-flex align-items-center gap-2 flex-shrink-0 pt-1">
+                <!-- Unread Notification Blue Pill Indicator -->
+                <span
+                  th:if="${message.isUnread}"
+                  class="badge bg-primary rounded-circle p-1"
+                  style="width: 8px; height: 8px"
+                >
+                </span>
+
+                <span
+                  class="small text-muted"
+                  th:if="${message.key != null and message.key.timeUuid != null}"
+                  th:text="${message.timeAgo}"
+                >
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State Informational Banner Layout -->
+      <div
+        th:if="${#lists.isEmpty(messages)}"
+        class="text-center py-5 text-muted small"
+      >
+        No messages found.
+      </div>
+    </div>
+  </body>
+</html>
