@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inbox Page</title>
+    <!-- Bootstrap CSS -->
+    <link
+      th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"
+      rel="stylesheet"
+    />
+    <!-- Thymeleaf automatically maps the root '/' to the 'static' folder -->
+    <link rel="stylesheet" th:href="@{/css/main.css}" />
+  </head>
+  <body>
+    <!-- Keeping your exact container class for the CSS Grid -->
+    <div class="container">
+      <!-- Grid Area: header -->
+      <header class="py-3 border-bottom bg-white px-3">
+        <h2 class="h4 mb-0 text-dark">Name</h2>
+      </header>
+
+      <!-- Grid Area: nav -->
+      <nav>
+        <div
+          th:insert="components/folder-list :: folder-list(panelName = 'Folders', folders = ${defaultFolders})"
+        ></div>
+        <div
+          th:insert="components/folder-list :: folder-list(panelName = 'User Folders', folders = ${userFolders})"
+        ></div>
+      </nav>
+
+      <main class="border-0 p-3 bg-white">
+        <div th:fragment="message-view (message)">
+          <!-- Main Card Container matching your Inbox shadow/border styling -->
+          <div th:if="${message}" class="card shadow-sm border-0 bg-white">
+            <!-- Component Header (Toolbar Actions) -->
+            <div
+              class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-2.5"
+            >
+              <a
+                th:href="@{/inbox}"
+                class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1 border-0"
+              >
+                <svg
+                  xmlns="http://w3.org"
+                  width="14"
+                  height="14"
+                  fill="currentColor"
+                  class="bi bi-arrow-left"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
+                  />
+                </svg>
+                Back
+              </a>
+              <div class="btn-group">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-light border text-secondary"
+                >
+                  Reply
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-light border text-danger"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+
+            <!-- Component Content Wrapper -->
+            <div class="card-body p-4">
+              <article class="email-detail">
+                <!-- Row 1: The Subject Line using your private String subject -->
+                <h1
+                  class="h4 text-dark fw-bold mb-3"
+                  th:text="${message.subject}"
+                >
+                  Subject Line Text
+                </h1>
+
+                <!-- Row 2: Combined Metadata Bar using your explicit list metrics -->
+                <div
+                  class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-4 text-muted small"
+                >
+                  <!-- Stacking identities on the left panel side -->
+                  <div class="d-flex flex-column gap-0.5">
+                    <div class="text-dark">
+                      <span class="text-muted me-1">From:</span>
+                      <!-- Reusing your private String from -->
+                      <strong th:text="${message.from}"
+                        >sender@example.com</strong
+                      >
+                    </div>
+                    <div>
+                      <span class="text-muted me-1">To:</span>
+                      <!-- Reusing your private List<String> to -->
+                      <span th:text="${toAddresses}"
+                        >recipient@example.com</span
+                      >
+                    </div>
+                  </div>
+
+                  <!-- Time Stamp tracking block using the Safe Navigation Operator -->
+                  <!-- This will cleanly fall back without crashing if no date variable is present -->
+                  <div
+                    class="flex-shrink-0 pt-0.5"
+                    th:if="${message?.id != null}"
+                  >
+                    <span
+                      class="badge bg-light text-muted border fw-normal py-1 px-2"
+                    >
+                      Received
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Row 3: Extended Content Body using your private String body -->
+                <div
+                  class="email-body-content text-dark lh-base fs-6 text-break p-1"
+                  style="white-space: pre-line"
+                  th:text="${message.body}"
+                >
+                  Here is the full text structural body layout string context...
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Fallback Screen Template State -->
+          <div
+            th:if="${message == null}"
+            class="text-center py-5 text-muted small"
+          >
+            Select an email item from the list block layout view to read its
+            content.
+          </div>
+        </div>
+      </main>
+
+      <!-- Grid Area: footer -->
+      <footer class="bg-light text-muted py-2 border-top px-3">
+        <div
+          class="d-flex flex-column flex-sm-row justify-content-between align-items-center"
+        >
+          <!-- Name / Copyright -->
+          <p class="mb-0 small">&copy; 2026 Your Name. All rights reserved.</p>
+
+          <!-- Message Link -->
+          <a
+            href="mailto:your.message@example.com"
+            class="text-muted text-decoration-none small"
+          >
+            your.message@example.com
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper JS -->
+    <script
+      th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"
+    ></script>
+  </body>
+</html>

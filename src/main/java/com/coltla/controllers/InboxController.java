@@ -12,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.coltla.folders.Folder;
 import com.coltla.folders.FolderRepository;
@@ -34,12 +35,15 @@ public class InboxController {
 
   @GetMapping(value = "/")
   public String homePage(
+      @RequestParam(required = false) String folder,
       @AuthenticationPrincipal OAuth2User principal,
       Model model) {
 
     if (principal == null || !StringUtils.hasText(principal.getAttribute("name"))) {
       return "index";
     }
+
+    System.out.println("==> folder: " + folder);
 
     // Fetch folders
     String gitHubId = principal.getAttribute("login");
@@ -52,14 +56,21 @@ public class InboxController {
     PrettyTime prettyTime = new PrettyTime();
 
     // Fetch messages
-    String folderLabel = "Inbox";
-    List<MessageListItem> messages = messageListItemRepository.findAllByKey_IdAndKey_Label(gitHubId, folderLabel);
+    if (!StringUtils.hasText(folder)) {
+      folder = "Inbox";
+    }
+
+    System.out.println("Fetching messages for folder: " + folder);
+
+    List<MessageListItem> messages = messageListItemRepository.findAllByKey_IdAndKey_Label(gitHubId, folder);
     messages.stream().forEach(message -> {
       UUID timeUuid = message.getKey().getTimeUuid();
       Date messageDateTimeSince = new Date(Uuids.unixTimestamp(timeUuid));
       message.setTimeAgo(prettyTime.format(messageDateTimeSince));
     });
+
     model.addAttribute("messages", messages);
+    model.addAttribute("folderName", folder);
 
     return "inbox-page";
   }

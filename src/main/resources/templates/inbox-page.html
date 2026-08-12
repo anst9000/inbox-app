@@ -34,7 +34,7 @@
       <main class="border-0 p-3 bg-white">
         <!-- Replace 'fragments' with the actual filename of your fragment file -->
         <div
-          th:insert="components/message-list :: message-list('Inbox', ${messages})"
+          th:insert="components/message-list :: message-list(folderName = ${folderName}, messages = ${messages})"
         ></div>
       </main>
 
