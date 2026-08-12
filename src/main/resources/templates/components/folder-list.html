@@ -19,7 +19,11 @@
                 th:text="${folder.label}"
                 class="text-decoration-none text-dark d-flex align-items-center gap-2"
               ></a>
-              <span class="badge bg-primary rounded-pill">3</span>
+              <span
+                th:text="${unreadMessages.get(folder.label)}"
+                class="badge bg-primary rounded-pill"
+                >3</span
+              >
             </li>
           </ul>
         </div>

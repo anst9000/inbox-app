@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.coltla.folders.Folder;
 import com.coltla.folders.FolderRepository;
 import com.coltla.folders.FolderService;
+import com.coltla.folders.UnreadMessagesStatsRepository;
 import com.coltla.messagelist.MessageListItem;
 import com.coltla.messagelist.MessageListItemRepository;
 import com.datastax.oss.driver.api.core.uuid.Uuids;
@@ -32,6 +33,9 @@ public class InboxController {
 
   @Autowired
   private MessageListItemRepository messageListItemRepository;
+
+  @Autowired
+  private UnreadMessagesStatsRepository unreadMessagesStatsRepository;
 
   @GetMapping(value = "/")
   public String homePage(
@@ -51,13 +55,14 @@ public class InboxController {
     List<Folder> userFolders = folderRepository.findAllById(gitHubId);
     model.addAttribute("userFolders", userFolders);
 
-    PrettyTime prettyTime = new PrettyTime();
+    model.addAttribute("unreadMessages", folderService.mapCountToLabels(gitHubId));
 
     // Fetch messages
     if (!StringUtils.hasText(folder)) {
       folder = "Inbox";
     }
 
+    PrettyTime prettyTime = new PrettyTime();
     List<MessageListItem> messages = messageListItemRepository.findAllByKey_IdAndKey_Label(gitHubId, folder);
     messages.stream().forEach(message -> {
       UUID timeUuid = message.getKey().getTimeUuid();

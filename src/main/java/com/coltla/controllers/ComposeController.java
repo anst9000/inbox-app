@@ -53,6 +53,8 @@ public class ComposeController {
     List<Folder> userFolders = folderRepository.findAllById(gitHubId);
     model.addAttribute("userFolders", userFolders);
 
+    model.addAttribute("unreadMessages", folderService.mapCountToLabels(gitHubId));
+
     List<String> uniqueToIds = getUniqueToIds(to);
     model.addAttribute("toIds", String.join(", ", uniqueToIds));
 

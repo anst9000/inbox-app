@@ -20,6 +20,9 @@ public class MessageListItem {
   @CassandraType(type = Name.TEXT)
   private String subject;
 
+  @CassandraType(type = Name.TEXT)
+  private String body;
+
   @CassandraType(type = Name.BOOLEAN)
   private boolean isUnread;
 
@@ -48,6 +51,14 @@ public class MessageListItem {
 
   public void setSubject(String subject) {
     this.subject = subject;
+  }
+
+  public String getBody() {
+    return body;
+  }
+
+  public void setBody(String body) {
+    this.body = body;
   }
 
   public boolean isUnread() {

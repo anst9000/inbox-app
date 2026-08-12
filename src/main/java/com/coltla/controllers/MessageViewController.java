@@ -12,15 +12,22 @@ import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.coltla.folders.Folder;
 import com.coltla.folders.FolderRepository;
 import com.coltla.folders.FolderService;
+import com.coltla.folders.UnreadMessagesStatsRepository;
 import com.coltla.message.Message;
 import com.coltla.message.MessageRepository;
+import com.coltla.messagelist.MessageListItem;
+import com.coltla.messagelist.MessageListItemKey;
+import com.coltla.messagelist.MessageListItemRepository;
 
 @Controller
 public class MessageViewController {
+
+  private final MessageListItemRepository messageListItemRepository;
 
   @Autowired
   private FolderRepository folderRepository;
@@ -31,8 +38,16 @@ public class MessageViewController {
   @Autowired
   private MessageRepository messageRepository;
 
+  @Autowired
+  private UnreadMessagesStatsRepository unreadMessagesStatsRepository;
+
+  MessageViewController(MessageListItemRepository messageListItemRepository) {
+    this.messageListItemRepository = messageListItemRepository;
+  }
+
   @GetMapping(value = "/messages/{id}")
   public String emailView(
+      @RequestParam String folder,
       @PathVariable UUID id,
       @AuthenticationPrincipal OAuth2User principal,
       Model model) {
@@ -50,7 +65,6 @@ public class MessageViewController {
     model.addAttribute("userFolders", userFolders);
 
     Optional<Message> optionalMessage = messageRepository.findById(id);
-
     if (!optionalMessage.isPresent()) {
       return "inbox-page";
     }
@@ -60,6 +74,25 @@ public class MessageViewController {
 
     model.addAttribute("message", message);
     model.addAttribute("toAddresses", toAddresses);
+
+    MessageListItemKey key = new MessageListItemKey();
+    key.setId(gitHubId);
+    key.setLabel(folder);
+    key.setTimeUuid(message.getId());
+
+    Optional<MessageListItem> optionalMessageListItem = messageListItemRepository.findById(key);
+    if (optionalMessageListItem.isPresent()) {
+      MessageListItem messageListItem = optionalMessageListItem.get();
+
+      if (messageListItem.isUnread()) {
+        messageListItem.setUnread(false);
+        messageListItemRepository.save(messageListItem);
+
+        unreadMessagesStatsRepository.decrementUnreadCount(gitHubId, folder);
+      }
+    }
+
+    model.addAttribute("unreadMessages", folderService.mapCountToLabels(gitHubId));
 
     return "message-page";
   }

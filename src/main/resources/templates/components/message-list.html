@@ -16,14 +16,12 @@
             <a
               th:each="message : ${messages}"
               th:href="@{/messages/{id}(id=${message.key.timeUuid}, folder=${folderName})}"
-              class="list-group-item list-group-item-action d-flex justify-content-between align-items-start py-2.5 border-0 border-bottom-light"
+              class="list-group-item list-group-item-action d-flex align-items-center py-2.5 border-0 border-bottom px-3"
+              th:styleappend="${message.isUnread} ? 'background-color: #f0f6ff;' : ''"
             >
-              <!-- Left Content Panel (Stacked Text Layout) -->
-              <div
-                class="d-flex flex-column text-truncate me-3"
-                style="min-width: 0"
-              >
-                <!-- Row 1: The Subject Line (Dominant Top Element) -->
+              <!-- 1. MAIN PANEL: Subject + Body Snippet combined inline (Takes up all available left/middle space) -->
+              <div class="flex-grow-1 text-truncate min-w-0 me-3">
+                <!-- Subject Title -->
                 <span
                   class="text-dark fs-6"
                   th:classappend="${message.isUnread} ? 'fw-bold' : 'fw-normal'"
@@ -32,26 +30,24 @@
                   Subject Line Text
                 </span>
 
-                <!-- Row 2: Metadata (From Sender & Content Body Preview) -->
-                <small class="text-muted text-truncate mt-0.5">
-                  <!-- Sender List -->
-                  <span
-                    class="text-secondary"
-                    th:classappend="${message.isUnread} ? 'fw-semibold' : ''"
-                    th:text="${#strings.listJoin(message.to, ', ')} + ' — '"
-                  >
-                    sender@example.com
-                  </span>
-                  <!-- Truncated Content Snippet Preview -->
-                  <span
-                    >Here is a brief text snippet preview of the actual message
-                    body context...</span
-                  >
-                </small>
+                <!-- Inline Divider Dashboard Separator -->
+                <span class="text-muted mx-1">—</span>
+
+                <!-- Light gray text snippet preview of the actual message body content -->
+                <span
+                  class="text-muted small"
+                  th:classappend="${message.isUnread} ? 'fw-bold' : 'fw-normal'"
+                  th:text="${message.body}"
+                >
+                  Here is a brief text snippet preview of the actual message
+                  body context...
+                </span>
               </div>
 
-              <!-- Right Content Panel (Status indicators & Dates Alignment) -->
-              <div class="d-flex align-items-center gap-2 flex-shrink-0 pt-1">
+              <!-- 2. RIGHT PANEL: Indicators & Dates (Pinned firmly to the far right edge) -->
+              <div
+                class="d-flex align-items-center gap-2 flex-shrink-0 ms-auto"
+              >
                 <!-- Unread Notification Blue Pill Indicator -->
                 <span
                   th:if="${message.isUnread}"
@@ -60,11 +56,13 @@
                 >
                 </span>
 
+                <!-- PrettyTime Output Text -->
                 <span
                   class="small text-muted"
                   th:if="${message.key != null and message.key.timeUuid != null}"
                   th:text="${message.timeAgo}"
                 >
+                  2 hours ago
                 </span>
               </div>
             </a>
