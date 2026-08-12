@@ -3,8 +3,14 @@ body {
   margin: 0;
 }
 
+header {
+  margin-left: 2rem;
+  margin-right: 2rem;
+}
+
 .container {
   display: grid;
+  margin-top: 1rem;
 
   grid-template-areas:
     "header header header"

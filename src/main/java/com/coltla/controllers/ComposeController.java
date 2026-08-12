@@ -45,6 +45,9 @@ public class ComposeController {
       return "index";
     }
 
+    String userName = principal.getAttribute("name");
+    model.addAttribute("userName", userName);
+
     // Fetch folders
     String gitHubId = principal.getAttribute("login");
     List<Folder> defaultFolders = folderService.getDefaultFolders(gitHubId);

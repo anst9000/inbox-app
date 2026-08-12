@@ -10,7 +10,7 @@ import org.springframework.data.cassandra.core.mapping.CassandraType.Name;
 import org.springframework.data.cassandra.core.mapping.PrimaryKeyColumn;
 import org.springframework.data.cassandra.core.mapping.Table;
 
-@Table(value = "message_by_id")
+@Table(value = "messages_by_id")
 public class Message {
 
   @Id

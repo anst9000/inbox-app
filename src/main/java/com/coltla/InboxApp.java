@@ -41,9 +41,12 @@ public class InboxApp {
 		folderRepository.save(new Folder("anst9000", "Home", "yellow"));
 		folderRepository.save(new Folder("anst9000", "Personal", "blue"));
 
-		for (int i = 1; i < 11; i++) {
+		for (int i = 1; i < 4; i++) {
 			messageService.sendMessage("anst9000", Arrays.asList("anst9000", "qwerty", "zxcvbn"), "Message " + i,
 					"Body asödfjasdfkl ölkqwe rlöqjwerljasdlök flaksd öfkleöjrwje rlkwej r");
 		}
+
+		messageService.sendMessage("abc", Arrays.asList("qwerty", "zxcvbn"), "Message ",
+				"Body asödfjasdfkl ölkqwe rlöqjwerljasdlök flaksd öfkleöjrwje rlkwej r");
 	}
 }

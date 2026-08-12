@@ -14,12 +14,21 @@
   </head>
   <body>
     <!-- Keeping your exact container class for the CSS Grid -->
+    <!-- Grid Area: header -->
+    <header
+      class="py-3 border-bottom bg-white px-3 shadow-sm rounded-top position-relative style-container"
+      style="overflow: hidden; z-index: 5"
+    >
+      <div class="w-100 bg-white">
+        <h3
+          class="h4 mb-0 text-secondary text-nowrap d-inline-block bg-white pe-3"
+          th:text="${userName}"
+        >
+          Name
+        </h3>
+      </div>
+    </header>
     <div class="container">
-      <!-- Grid Area: header -->
-      <header class="py-3 border-bottom bg-white px-3">
-        <h2 class="h4 mb-0 text-dark">Name</h2>
-      </header>
-
       <!-- Grid Area: nav -->
       <nav>
         <div

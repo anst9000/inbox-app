@@ -56,6 +56,9 @@ public class MessageViewController {
       return "index";
     }
 
+    String userName = principal.getAttribute("name");
+    model.addAttribute("userName", userName);
+
     // Fetch folders
     String gitHubId = principal.getAttribute("login");
     List<Folder> defaultFolders = folderService.getDefaultFolders(gitHubId);
@@ -71,6 +74,11 @@ public class MessageViewController {
 
     Message message = optionalMessage.get();
     String toAddresses = String.join(", ", message.getTo());
+
+    // Check if user is allowed to see the email
+    if (!gitHubId.equals(message.getFrom()) && !message.getTo().contains(gitHubId)) {
+      return "redirect:/";
+    }
 
     model.addAttribute("message", message);
     model.addAttribute("toAddresses", toAddresses);
