@@ -64,21 +64,6 @@ public class ComposeController {
     return "compose-page";
   }
 
-  private List<String> getUniqueToIds(String to) {
-    if (!StringUtils.hasText(to)) {
-      return new ArrayList<String>();
-    }
-
-    String[] splitIds = to.split(",");
-    List<String> uniqueToIds = Arrays.asList(splitIds)
-        .stream()
-        .map(id -> StringUtils.trimWhitespace(id))
-        .filter(id -> StringUtils.hasText(id))
-        .distinct()
-        .collect(Collectors.toList());
-    return uniqueToIds;
-  }
-
   @PostMapping("/sendMessage")
   public ModelAndView sendMessage(
       @RequestBody MultiValueMap<String, String> formData,
@@ -94,5 +79,20 @@ public class ComposeController {
     messageService.sendMessage(from, toIds, subject, body);
 
     return new ModelAndView("redirect:/");
+  }
+
+  private List<String> getUniqueToIds(String to) {
+    if (!StringUtils.hasText(to)) {
+      return new ArrayList<String>();
+    }
+
+    String[] splitIds = to.split(",");
+    List<String> uniqueToIds = Arrays.asList(splitIds)
+        .stream()
+        .map(id -> StringUtils.trimWhitespace(id))
+        .filter(id -> StringUtils.hasText(id))
+        .distinct()
+        .collect(Collectors.toList());
+    return uniqueToIds;
   }
 }
