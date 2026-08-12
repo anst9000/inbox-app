@@ -14,6 +14,7 @@ import org.springframework.context.annotation.Bean;
 import com.coltla.config.AstraProperties;
 import com.coltla.folders.Folder;
 import com.coltla.folders.FolderRepository;
+import com.coltla.folders.UnreadMessagesStatsRepository;
 import com.coltla.message.Message;
 import com.coltla.message.MessageRepository;
 import com.coltla.messagelist.MessageListItem;
@@ -33,6 +34,9 @@ public class InboxApp {
 	@Autowired
 	private MessageRepository messageRepository;
 
+	@Autowired
+	private UnreadMessagesStatsRepository unreadMessagesStatsRepository;
+
 	public static void main(String[] args) {
 		SpringApplication.run(InboxApp.class, args);
 	}
@@ -46,6 +50,11 @@ public class InboxApp {
 	@PostConstruct
 	public void init() {
 		folderRepository.save(new Folder("anst9000", "Personal", "yellow"));
+
+		unreadMessagesStatsRepository.incrementUnreadCount("anst9000", "Inbox");
+		unreadMessagesStatsRepository.incrementUnreadCount("anst9000", "Inbox");
+		unreadMessagesStatsRepository.incrementUnreadCount("anst9000", "Inbox");
+		unreadMessagesStatsRepository.incrementUnreadCount("anst9000", "Inbox");
 
 		for (int i = 1; i < 11; i++) {
 			MessageListItemKey key = new MessageListItemKey();

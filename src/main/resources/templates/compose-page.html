@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inbox Page</title>
+    <!-- Bootstrap CSS -->
+    <link
+      th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"
+      rel="stylesheet"
+    />
+    <!-- Thymeleaf automatically maps the root '/' to the 'static' folder -->
+    <link rel="stylesheet" th:href="@{/css/main.css}" />
+  </head>
+  <body>
+    <!-- Keeping your exact container class for the CSS Grid -->
+    <div class="container">
+      <!-- Grid Area: header -->
+      <header class="py-3 border-bottom bg-white px-3">
+        <h2 class="h4 mb-0 text-dark">Name</h2>
+      </header>
+
+      <!-- Grid Area: nav -->
+      <nav>
+        <div
+          th:insert="components/folder-list :: folder-list(panelName = 'Folders', folders = ${defaultFolders})"
+        ></div>
+        <div
+          th:insert="components/folder-list :: folder-list(panelName = 'User Folders', folders = ${userFolders})"
+        ></div>
+      </nav>
+
+      <main class="border-0 p-3 bg-white">
+        <div th:fragment="compose-view">
+          <!-- Main Composition Card matching your UI profile -->
+          <div class="card shadow-sm border-0 bg-white">
+            <!-- Component Header Bar -->
+            <div
+              class="card-header bg-white border-bottom fw-bold text-dark py-3"
+            >
+              <div class="d-flex align-items-center gap-2">
+                <svg
+                  xmlns="http://w3.org"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  class="bi bi-pencil-square text-secondary"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"
+                  />
+                  <path
+                    fill-rule="evenodd"
+                    d="1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"
+                  />
+                </svg>
+                Compose New Message
+              </div>
+            </div>
+
+            <!-- Composition Form Area -->
+            <!-- Form targets your sending controller route method -->
+            <form
+              th:action="@{/sendMessage}"
+              method="POST"
+              class="card-body p-4 needs-validation"
+              novalidate
+            >
+              <input
+                th:name="${_csrf.parameterName}"
+                th:value="${_csrf.token}"
+                type="hidden"
+              />
+              <!-- 1. RECIPIENTS FIELD (Multiple Strings Input Support) -->
+              <div class="mb-3">
+                <label
+                  for="messageTo"
+                  class="form-label text-secondary fw-semibold small"
+                  >To:</label
+                >
+                <input
+                  th:value="${toIds}"
+                  type="text"
+                  id="messageTo"
+                  name="messageTo"
+                  class="form-control"
+                  placeholder="<ID_1>, <ID_2>"
+                  required
+                />
+                <div class="form-text text-muted small">
+                  Separate multiple recipient email addresses with a comma ( ,
+                  ).
+                </div>
+                <div class="invalid-feedback">
+                  Please enter at least one recipient email address.
+                </div>
+              </div>
+
+              <!-- 2. SUBJECT FIELD -->
+              <div class="mb-3">
+                <label
+                  for="messageSubject"
+                  class="form-label text-secondary fw-semibold small"
+                  >Subject:</label
+                >
+                <input
+                  type="text"
+                  id="messageSubject"
+                  name="messageSubject"
+                  class="form-control"
+                  placeholder="Enter subject title..."
+                  required
+                />
+                <div class="invalid-feedback">
+                  Subject line cannot be blank.
+                </div>
+              </div>
+
+              <!-- 3. BODY TEXTAREA CONTAINER -->
+              <div class="mb-4">
+                <label
+                  for="messageBody"
+                  class="form-label text-secondary fw-semibold small"
+                  >Message Content:</label
+                >
+                <textarea
+                  id="messageBody"
+                  name="messageBody"
+                  class="form-control"
+                  rows="8"
+                  placeholder="Type your message content here..."
+                  style="resize: vertical"
+                  required
+                ></textarea>
+                <div class="invalid-feedback">
+                  Cannot send an empty message body.
+                </div>
+              </div>
+
+              <!-- 4. TOOLBAR FORM ACTION BUTTONS -->
+              <div
+                class="d-flex justify-content-between align-items-center border-top pt-3"
+              >
+                <!-- Cancel Action linked back to the folder list landscape -->
+                <a th:href="@{/}" class="btn btn-sm btn-outline-secondary px-3">
+                  Cancel
+                </a>
+
+                <!-- Primary Submission Action Button Control -->
+                <button
+                  type="submit"
+                  class="btn btn-sm btn-primary px-4 d-inline-flex align-items-center gap-1.5"
+                >
+                  <svg
+                    xmlns="http://w3.org"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                    class="bi bi-send-fill"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.001.26.41a.5.5 0 0 0 .886-.083zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494z"
+                    />
+                  </svg>
+                  Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+
+      <!-- Grid Area: footer -->
+      <footer class="bg-light text-muted py-2 border-top px-3">
+        <div
+          class="d-flex flex-column flex-sm-row justify-content-between align-items-center"
+        >
+          <!-- Name / Copyright -->
+          <p class="mb-0 small">&copy; 2026 Your Name. All rights reserved.</p>
+
+          <!-- Message Link -->
+          <a
+            href="mailto:your.message@example.com"
+            class="text-muted text-decoration-none small"
+          >
+            your.message@example.com
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper JS -->
+    <script
+      th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"
+    ></script>
+  </body>
+</html>

@@ -4,12 +4,14 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.builders.WebSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 @Configuration
-public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
+@EnableWebSecurity
+public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
   @Override
   public void configure(WebSecurity web) throws Exception {
@@ -22,8 +24,8 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
     // @formatter:off
 		http
 			.authorizeRequests(a -> a
-				.antMatchers("/", "/error").permitAll()
-				.anyRequest().authenticated()
+      .antMatchers("/", "/css/**", "/js/**", "/webjars/**").permitAll()
+			.anyRequest().authenticated()
 			)
 			.exceptionHandling(e -> e
 				.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
@@ -34,7 +36,9 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 			.logout(l -> l
 				.logoutSuccessUrl("/").permitAll()
 			)
-			.oauth2Login();
+        .oauth2Login(o -> o
+        // Force Spring to redirect directly back to your root controller mapping
+        .defaultSuccessUrl("/", true));
 		// @formatter:on
   }
 }

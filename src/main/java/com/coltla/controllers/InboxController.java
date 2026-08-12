@@ -39,11 +39,9 @@ public class InboxController {
       @AuthenticationPrincipal OAuth2User principal,
       Model model) {
 
-    if (principal == null || !StringUtils.hasText(principal.getAttribute("name"))) {
+    if (principal == null || !StringUtils.hasText(principal.getAttribute("login"))) {
       return "index";
     }
-
-    System.out.println("==> folder: " + folder);
 
     // Fetch folders
     String gitHubId = principal.getAttribute("login");
@@ -59,8 +57,6 @@ public class InboxController {
     if (!StringUtils.hasText(folder)) {
       folder = "Inbox";
     }
-
-    System.out.println("Fetching messages for folder: " + folder);
 
     List<MessageListItem> messages = messageListItemRepository.findAllByKey_IdAndKey_Label(gitHubId, folder);
     messages.stream().forEach(message -> {
